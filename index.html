@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TripWise — Smart Travel Planner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="topbar">
+      <div class="brand">TripWise</div>
+
+      <form id="search-form" class="search-box" role="search">
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Search city (e.g., Paris, Tokyo)..."
+          autocomplete="off"
+        />
+        <button type="submit">Search</button>
+      </form>
+
+      <div class="topbar-actions">
+        <span id="selected-destination-badge" class="badge">No destination</span>
+        <button type="button" data-view="trips">Saved Trips</button>
+        <button type="button" data-view="compare">Compare</button>
+        <button type="button" id="refresh-btn">Refresh</button>
+        <span id="global-loading" class="loading-pill" hidden>Loading...</span>
+      </div>
+    </header>
+
+    <!-- Notification / Toast Area -->
+    <div id="notification-area" aria-live="polite"></div>
+
+    <div class="workspace-layout">
+      <!-- Sidebar / Mobile Nav -->
+      <aside class="sidebar" aria-label="Primary Navigation">
+        <nav class="nav-list">
+          <button type="button" class="nav-btn is-active" data-view="dashboard">Dashboard</button>
+          <button type="button" class="nav-btn" data-view="search">Search Destinations</button>
+          <button type="button" class="nav-btn" data-view="trips">Saved Trips</button>
+          <button type="button" class="nav-btn" data-view="compare">Compare Destinations</button>
+          <button type="button" class="nav-btn" data-view="itinerary">Itinerary</button>
+          <button type="button" class="nav-btn" data-view="settings">Settings</button>
+        </nav>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main id="main-workspace" class="workspace">
+        <!-- Search Results Container -->
+        <section id="search-results-section" class="panel" hidden>
+          <h2>Search Results</h2>
+          <div id="search-results-container"></div>
+        </section>
+
+        <!-- Dashboard View -->
+        <section id="view-dashboard" class="view is-active">
+          <div class="view-header">
+            <h1 id="destination-heading">Select a destination</h1>
+            <p id="destination-meta">Coordinates, timezone, country, and local time will appear here.</p>
+          </div>
+
+          <div class="grid-2">
+            <section class="panel" id="weather-section">
+              <h2>Current Weather</h2>
+              <div id="current-weather-container"></div>
+            </section>
+
+            <section class="panel" id="budget-section">
+              <h2>Budget & Currency Converter</h2>
+              <div id="budget-container"></div>
+            </section>
+          </div>
+
+          <section class="panel" id="forecast-section">
+            <h2>7-Day Forecast</h2>
+            <div id="forecast-container" class="forecast-strip"></div>
+          </section>
+
+          <section class="panel" id="dashboard-itinerary-preview">
+            <h2>Upcoming Itinerary & Budget Summary</h2>
+            <div id="itinerary-preview-container"></div>
+          </section>
+        </section>
+
+        <!-- Other Views (toggled via JS state) -->
+        <section id="view-search" class="view" hidden><h2>Search Destinations</h2><div id="search-view-container"></div></section>
+        <section id="view-trips" class="view" hidden><h2>Saved Trips</h2><div id="trips-container"></div></section>
+        <section id="view-compare" class="view" hidden><h2>Compare Destinations</h2><div id="compare-container"></div></section>
+        <section id="view-itinerary" class="view" hidden><h2>Itinerary Builder</h2><div id="itinerary-container"></div></section>
+        <section id="view-settings" class="view" hidden><h2>Settings</h2><div id="settings-container"></div></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Shell -->
+  <div id="modal-backdrop" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 id="modal-title">Modal</h2>
+        <button type="button" id="modal-close-btn" aria-label="Close modal">×</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
